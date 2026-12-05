@@ -14,6 +14,8 @@ video decode.
 - uBlock Origin extension installed (manual, from addons.mozilla.org).
 - enhanced-h264ify extension installed (manual), configured to block VP9
   and AV1, allow H.264. Verified: YouTube Stats for nerds shows avc1 codec.
+- Google Widevine CDM installed (prompted on first Hulu visit).
+  Hulu and YouTube confirmed working.
 
 ## Why This Matters
 
@@ -75,6 +77,9 @@ video decode.
 
 ## Gotchas
 
+- Streaming services (Netflix, Hulu, etc.) need the Google Widevine CDM
+  for DRM playback. Firefox prompts to install it the first time a
+  protected site is opened. It is a one-click install and auto-updates.
 - The two extensions are the only browser configuration that is not
   captured by a Debian package. On a fresh machine they must be
   reinstalled, or the Firefox profile restored from backup.
