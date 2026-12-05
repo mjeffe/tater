@@ -15,7 +15,8 @@ video decode.
 - enhanced-h264ify extension installed (manual), configured to block VP9
   and AV1, allow H.264. Verified: YouTube Stats for nerds shows avc1 codec.
 - Google Widevine CDM installed (prompted on first Hulu visit).
-  Hulu and YouTube confirmed working.
+  YouTube, Hulu, and Netflix confirmed working. CPU ~20-30% during
+  1080p playback with VA-API hardware decode.
 
 ## Why This Matters
 
