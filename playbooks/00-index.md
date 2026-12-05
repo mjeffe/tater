@@ -69,28 +69,15 @@ These apply to every playbook. Re-read them before each step.
 
 ## Relationship To scripts/
 
-- scripts/ holds shell scripts that a human runs directly.
-- scripts/bootstrap.sh is the current known-good end-to-end installer.
-  It predates the playbooks and may overstate the current machine state.
-- playbooks/ are the source of truth for intent. If a script and a
-  playbook disagree, trust the playbook and update the script.
-
-### Script generation workflow
-
-1. The agent reads a playbook.
-2. The agent confirms current reality on the machine (apt, dpkg, df,
-   hardware) and works out the right package names for this release.
-3. The agent generates or updates the matching script under scripts/
-   from the playbook. The script captures the exact commands to run.
-4. A human reviews the script, then runs it. These are sudo and often
-   destructive operations.
-5. The agent verifies the result against the playbook Verify section and
-   fixes any drift.
-
-Scripts are derived snapshots. They go stale when package names change,
-and the agent regenerates them from the playbook. Never hand-maintain
-both copies.
-
-Not every step is scriptable. Manual steps (browser extensions, router
-settings, per-drive fstab UUIDs) stay documented in the playbook and are
-not forced into scripts.
+- scripts/ holds machine-specific, repeatable utility scripts generated
+  by an agent. It is gitignored except for .gitkeep (which preserves the
+  directory on clone).
+- Playbooks are the source of truth. An agent reads a playbook, discovers
+  the current machine state, and creates scripts under scripts/ for steps
+  that need to be repeatable (e.g., display toggling, audio switching).
+- One-time setup steps (package installs, config file edits) do not need
+  scripts. They are executed directly by the agent from the playbook.
+- scripts/ is added to PATH during machine setup so its scripts are
+  available as shell commands.
+- On a fresh clone, scripts/ contains only .gitkeep. The agent populates
+  it during setup.

@@ -1,3 +1,7 @@
 # Private machine state
 STATUS.md
 MACHINE.md
+
+# Scripts are machine-specific, agent-generated, never committed
+scripts/*
+!scripts/.gitkeep
