@@ -54,9 +54,7 @@ Full hardware details: see `MACHINE.md` (gitignored, private).
     00-index.md           Ground rules, constraints, reading order
     reconcile.md          Audit, apply, adopt procedure
     01..06-*.md           Setup and configuration playbooks
-  scripts/
-    bootstrap.sh          Master script: fresh Debian install to media center
-    cleanup-and-install-lxqt.sh  Purge GNOME, install LXQt (first run)
+  scripts/               Agent-generated machine-specific utilities (gitignored)
 ```
 
 ## Daily Use
