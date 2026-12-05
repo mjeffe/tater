@@ -197,7 +197,8 @@ sudo apt install -y --no-install-recommends \
   vlc mpv \
   featherpad \
   qlipper \
-  xclip
+  xclip \
+  wmctrl
 
 # Enable gnome-keyring SSH agent under LXQt.
 # The default autostart file restricts to GNOME/Unity/MATE only.

@@ -16,6 +16,11 @@ hardware video decode, with sound routed to the TV (HDMI) or the stereo
 - ~/.config/mpv/mpv.conf contains hwdec=vaapi.
 - PipeWire is the sound server. Card 0 is HDMI audio (to the TV). Card 1
   is the chtrt5650 codec (headphone jack to the stereo).
+- wmctrl is installed for window management during display toggles.
+- ~/bin/tv-on.sh and ~/bin/tv-off.sh handle HDMI display and audio
+  switching. tv-on places the internal display below the TV and routes
+  audio to HDMI. tv-off disables HDMI, routes audio back to the
+  internal speaker, and moves windows to the laptop screen.
 
 ## Steps
 
@@ -61,6 +66,42 @@ hardware video decode, with sound routed to the TV (HDMI) or the stereo
    Use pavucontrol-qt (LXQt volume control) to pick the output per app.
    PipeWire keeps the routing simple.
 
+5. Display and audio toggling.
+
+   Install wmctrl for window management when toggling the TV:
+
+       sudo apt install -y wmctrl
+
+   Create ~/bin/tv-on.sh (enables TV above laptop, switches audio to
+   HDMI, moves windows to laptop screen):
+
+       #!/bin/bash
+       set -e
+       xrandr --output HDMI-2 --auto --above eDP-1 --output eDP-1 --primary
+       wmctrl -l | awk '{print $1}' | while read id; do
+         wmctrl -i -r "$id" -e 0,0,1080,-1,-1
+       done
+       HDMI_SINK=$(wpctl status | grep -oP '\d+(?=\. Built-in Audio Digital Stereo \(HDMI\))')
+       [ -n "$HDMI_SINK" ] && wpctl set-default "$HDMI_SINK"
+
+   Create ~/bin/tv-off.sh (moves windows to laptop, disables TV,
+   switches audio back to internal speaker):
+
+       #!/bin/bash
+       set -e
+       wmctrl -l | awk '{print $1}' | while read id; do
+         wmctrl -i -r "$id" -e 0,0,0,-1,-1
+       done
+       xrandr --output HDMI-2 --off --output eDP-1 --auto
+       SPEAKER_SINK=$(wpctl status | grep -oP '\d+(?=\. Built-in Audio Speaker)')
+       [ -n "$SPEAKER_SINK" ] && wpctl set-default "$SPEAKER_SINK"
+
+   Make both executable:
+
+       chmod +x ~/bin/tv-on.sh ~/bin/tv-off.sh
+
+   Ensure ~/bin is in PATH (add to ~/.bashrc if needed).
+
 ## Desired State
 
 - Directory /mnt/media: exists and is owned by mjeffe.
@@ -73,6 +114,9 @@ hardware video decode, with sound routed to the TV (HDMI) or the stereo
 - VA-API: vainfo lists H264 and HEVCMain profiles, and does not list VP9.
 - mpv config ~/.config/mpv/mpv.conf: contains hwdec=vaapi.
   Check: grep hwdec ~/.config/mpv/mpv.conf
+- Package wmctrl: installed.
+- Scripts ~/bin/tv-on.sh and ~/bin/tv-off.sh: exist, executable, and
+  correctly position the TV above the laptop with audio switching.
 - Audio: sound reaches the TV (HDMI) for movies and the stereo
   (headphone jack) for music.
 
