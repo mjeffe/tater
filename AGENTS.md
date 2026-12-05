@@ -100,6 +100,6 @@ reads and executes. They differ from the shell scripts in `scripts/`.
    explain the benefit vs. the space cost.
 3. Prefer removing unused packages over adding new ones when space is tight.
 4. Document any system-level change in the commit message and update
-   `docs/machine-summary.md` if hardware or OS configuration changes.
+   `MACHINE.md` (gitignored) if hardware or OS configuration changes.
 
 - Local network SSH only (no internet-facing SSH)
