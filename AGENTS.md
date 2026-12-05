@@ -2,6 +2,28 @@
 
 Rules and context for AI coding agents working on this project.
 
+## WARNING: THIS REPO IS PUBLIC
+
+Everything committed here is visible to the world. Never commit:
+
+- Secrets of any kind (API keys, tokens, passwords, private keys)
+- Machine-specific state (hostnames, IP addresses, user account names,
+  hardware serial numbers, MAC addresses, exact disk layouts)
+- Personal configuration details that identify a specific machine or person
+- Current State sections in playbooks --- those live in STATUS.md instead
+
+Machine state (what is installed, what has been tested, what still
+needs doing) belongs in STATUS.md at the repo root. STATUS.md is
+listed in .gitignore and must never be committed.
+
+When an agent audits or applies a playbook, it updates STATUS.md.
+When an agent writes a playbook or a script, it must not contain
+machine-specific identifiers.
+
+If a playbook needs to reference a specific file path, user name, or
+hostname, use placeholders like <username>, <hostname>, or <media-mount>
+and document the actual value in STATUS.md.
+
 ## Writing Rules
 
 All documentation files (README.md, AGENTS.md, docs/roadmap.md,
@@ -80,11 +102,4 @@ reads and executes. They differ from the shell scripts in `scripts/`.
 4. Document any system-level change in the commit message and update
    `docs/machine-summary.md` if hardware or OS configuration changes.
 
-## Machine Identity
-
-- Hostname: `mediaman`
-- User: `mjeffe`
-- OS: Debian 13 "Trixie", x86_64
-- Desktop: LXQt on Openbox
-- Display manager: SDDM
 - Local network SSH only (no internet-facing SSH)

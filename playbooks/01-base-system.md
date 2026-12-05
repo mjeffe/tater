@@ -5,14 +5,7 @@ right hostname, user, locale, timezone, and apt sources for firmware.
 
 ## Current State
 
-- apt sources include non-free-firmware alongside main on all three active
-  lines (trixie, trixie-security, trixie-updates).
-- Installed from the Debian 13.7.0 live GNOME image.
-- Hostname: mediaman. User: mjeffe (has sudo).
-- Locale: en_US.UTF-8. Timezone: America/Chicago.
-- Disk layout: EFI partition, ext4 root, and swap on the internal eMMC.
-  No external media drive is configured yet (see 04-media.md).
-- intel-microcode and firmware-iwlwifi are installed.
+See STATUS.md (private, never committed).
 
 ## Steps
 

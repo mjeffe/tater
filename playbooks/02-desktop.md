@@ -5,9 +5,7 @@ manager, and no GNOME left behind.
 
 ## Current State
 
-- LXQt 2.1 on Openbox 3.6.1, running under X11.
-- Display manager: SDDM.
-- GNOME and the other desktop bloat were purged during initial setup.
+See STATUS.md (private, never committed).
 
 ## Why
 

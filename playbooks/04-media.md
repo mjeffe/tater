@@ -6,21 +6,7 @@ hardware video decode, with sound routed to the TV (HDMI) or the stereo
 
 ## Current State
 
-- VLC 3.0.24 and mpv 0.40.0 are installed.
-- VA-API is available via the Intel i965 driver. Hardware decode works
-  for H.264 (all profiles), HEVC Main, MPEG-2, VC-1, VP8, and JPEG.
-  There is no VP9 and no HEVC Main10 decode.
-- /mnt/media exists and is owned by mjeffe:mjeffe. No external USB
-  drive is configured yet --- the fstab entry and mount are pending
-  the drive being connected.
-- ~/.config/mpv/mpv.conf contains hwdec=vaapi.
-- PipeWire is the sound server. Card 0 is HDMI audio (to the TV). Card 1
-  is the chtrt5650 codec (headphone jack to the stereo).
-- wmctrl is installed for window management during display toggles.
-- ~/bin/tv-on.sh and ~/bin/tv-off.sh handle HDMI display and audio
-  switching. tv-on places the internal display below the TV and routes
-  audio to HDMI. tv-off disables HDMI, routes audio back to the
-  internal speaker, and moves windows to the laptop screen.
+See STATUS.md (private, never committed).
 
 ## Steps
 

@@ -6,12 +6,7 @@ no PgUp/PgDn keys, and daily-use notes.
 
 ## Current State
 
-- gnome-keyring SSH agent is configured via an autostart entry and
-  ~/.xsessionrc. It caches SSH key passphrases for the session.
-- QTerminal tab switching is bound to Alt+1 through Alt+9, plus Alt+0
-  for tab 10, because this keyboard has no PgUp/PgDn keys for the
-  default Ctrl+PgUp / Ctrl+PgDn bindings.
-- Input is a Logitech Unifying Receiver keyboard and mouse.
+See STATUS.md (private, never committed).
 
 ## Steps
 
