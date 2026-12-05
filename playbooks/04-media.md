@@ -72,35 +72,32 @@ hardware video decode, with sound routed to the TV (HDMI) or the stereo
 
        sudo apt install -y wmctrl
 
-   Create ~/bin/tv-on.sh (enables TV above laptop, switches audio to
-   HDMI, moves windows to laptop screen):
+   Create two scripts in ~/bin/ (ensure ~/bin is in PATH). The agent
+   should discover the current output names with xrandr, sink names
+   with wpctl, and the display geometry, then write scripts that match.
 
-       #!/bin/bash
-       set -e
-       xrandr --output HDMI-2 --auto --above eDP-1 --output eDP-1 --primary
-       wmctrl -l | awk '{print $1}' | while read id; do
-         wmctrl -i -r "$id" -e 0,0,1080,-1,-1
-       done
-       HDMI_SINK=$(wpctl status | grep -oP '\d+(?=\. Built-in Audio Digital Stereo \(HDMI\))')
-       [ -n "$HDMI_SINK" ] && wpctl set-default "$HDMI_SINK"
+   tv-on.sh intent: enable the external HDMI display above the internal
+   display, keep the internal display as primary, switch the default
+   audio sink to HDMI, and move all windows to the internal display.
 
-   Create ~/bin/tv-off.sh (moves windows to laptop, disables TV,
-   switches audio back to internal speaker):
+   tv-off.sh intent: move all windows to the internal display, disable
+   the external HDMI output, and switch the default audio sink back to
+   the internal speaker.
 
-       #!/bin/bash
-       set -e
-       wmctrl -l | awk '{print $1}' | while read id; do
-         wmctrl -i -r "$id" -e 0,0,0,-1,-1
-       done
-       xrandr --output HDMI-2 --off --output eDP-1 --auto
-       SPEAKER_SINK=$(wpctl status | grep -oP '\d+(?=\. Built-in Audio Speaker)')
-       [ -n "$SPEAKER_SINK" ] && wpctl set-default "$SPEAKER_SINK"
+   Reference commands:
 
-   Make both executable:
+       xrandr                         # discover output names and sizes
+       wpctl status | grep -i sink    # discover audio sink names
+       wmctrl -l                      # list windows
+       wmctrl -i -r ID -e 0,X,Y,-1,-1 # move window to coords
+
+   Make both scripts executable:
 
        chmod +x ~/bin/tv-on.sh ~/bin/tv-off.sh
 
-   Ensure ~/bin is in PATH (add to ~/.bashrc if needed).
+   The installed scripts on this machine use these discovered values:
+   internal display eDP-1 (1366x768), external HDMI-2 (1920x1080),
+   sink names from PipeWire. These will differ on other hardware.
 
 ## Desired State
 
