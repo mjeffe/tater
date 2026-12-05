@@ -15,7 +15,7 @@ online services, and serves as a general family media hub.
 - **Audio**: HDMI audio to TV, headphone jack to stereo for music
 - **Network**: Intel Wireless 7265 (802.11ac)
 
-Full hardware details: see `docs/machine-summary.md`.
+Full hardware details: see `MACHINE.md` (gitignored, private).
 
 ## Goals
 
@@ -49,7 +49,7 @@ Full hardware details: see `docs/machine-summary.md`.
   AGENTS.md               Rules and context for AI coding agents
   docs/
     roadmap.md            Future plans and experiments
-    machine-summary.md    Detailed hardware and software profile
+    MACHINE.md             Detailed hardware and software profile (gitignored)
   playbooks/
     00-index.md           Ground rules, constraints, reading order
     reconcile.md          Audit, apply, adopt procedure

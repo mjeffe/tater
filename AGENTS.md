@@ -27,7 +27,7 @@ and document the actual value in STATUS.md.
 ## Writing Rules
 
 All documentation files (README.md, AGENTS.md, docs/roadmap.md,
-docs/machine-summary.md, playbooks/, and any new docs) must follow
+playbooks/, MACHINE.md, STATUS.md, and any new docs) must follow
 these rules:
 
 1. Write in plain ASCII only. No Unicode characters, no em-dashes, no smart
