@@ -5,11 +5,13 @@ firewall that denies all other inbound traffic.
 
 ## Current State
 
-- openssh-server is NOT installed. openssh-client is installed.
-- UFW is NOT installed.
-- No inbound SSH is currently possible, and no firewall is active.
-  Note: README.md currently claims an OpenSSH server is configured.
-  That is wrong and should be corrected once this playbook is applied.
+- openssh-server 1:10.0p1 is installed. The ssh service is enabled and
+  active. sshd_config has a Match Address block restricting access to
+  192.168.0.0/24 with AllowUsers mjeffe.
+- UFW 0.36.2 is installed and active. Default policy is deny incoming,
+  allow outgoing. Port 22/tcp is allowed from 192.168.0.0/24.
+- The machine is reachable via SSH from the LAN: ssh mjeffe@mediaman
+  or ssh mjeffe@192.168.0.214.
 
 ## Steps
 

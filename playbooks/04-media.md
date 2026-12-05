@@ -10,7 +10,10 @@ hardware video decode, with sound routed to the TV (HDMI) or the stereo
 - VA-API is available via the Intel i965 driver. Hardware decode works
   for H.264 (all profiles), HEVC Main, MPEG-2, VC-1, VP8, and JPEG.
   There is no VP9 and no HEVC Main10 decode.
-- /mnt/media does not exist yet. No external USB drive is configured.
+- /mnt/media exists and is owned by mjeffe:mjeffe. No external USB
+  drive is configured yet --- the fstab entry and mount are pending
+  the drive being connected.
+- ~/.config/mpv/mpv.conf contains hwdec=vaapi.
 - PipeWire is the sound server. Card 0 is HDMI audio (to the TV). Card 1
   is the chtrt5650 codec (headphone jack to the stereo).
 

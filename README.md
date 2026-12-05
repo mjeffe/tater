@@ -38,7 +38,8 @@ Full hardware details: see `docs/machine-summary.md`.
 - **Media players**: VLC, mpv
 - **Browser**: Firefox ESR
 - **Sound**: PipeWire
-- **SSH**: OpenSSH client installed; server not yet set up (see playbooks/03-ssh-and-firewall.md)
+- **SSH**: OpenSSH server installed, restricted to local network (192.168.0.0/24).
+    UFW firewall active, denying all other inbound traffic.
 
 ## Directory Structure
 
